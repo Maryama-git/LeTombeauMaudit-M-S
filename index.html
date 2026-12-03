@@ -298,6 +298,10 @@
           shtml += '<center><img src="scene4_defaite.png"></center>'
           shtml += '</div>'
 
+          oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
+
           oOption = {
             buttons: oBouton,
             title: 'La chambre du trésor défaite',
@@ -383,6 +387,10 @@
           shtml += '<center><img src="scene6_victoire.png"></center>'
           shtml += '</div>'
 
+          oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
+
           oOption = {
             buttons: oBouton,
             title: 'Fin (Victoire)',
@@ -405,6 +413,10 @@
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_defaite.png"></center>'
           shtml += '</div>'
+
+          oBouton = {
+            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          }
 
           oOption = {
             buttons: oBouton,
