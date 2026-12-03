@@ -245,7 +245,7 @@
         } // fin Fscene3
 
         // Fscene4 : la chambre des trésors (Scène 4 de l'arbre)
-        let Fscene4 = function () { // début Fscene5
+        let Fscene4 = function () { // début Fscene4
           // Stopper précédents sons
           Fstop()
           // Jouer les sons
@@ -275,7 +275,36 @@
 
           $(shtml).dialog(oOption)
         } // fin Fscene4
+        
+        // Fscene5 : épreuve finale (Scène 5 de l'arbre)
+        let Fscene5 = function () { // début Fscene5
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene5_chrono.mp3')
 
+          let shtml = '<div>'
+          shtml += '<p>Tu arrives devant une immense porte de pierre ornée de trois symboles : un soleil, un serpent et un œil.<br>Au centre de la porte se trouve une serrure en forme d\'ânkh.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene5.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+             // Si tu possèdes la clé : Tu l'insères dans la serrure. La porte s'active et les trois symboles s'illuminent.
+            'Si tu possèdes la clé': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
+            // Si tu ne possèdes pas la clé : La porte reste verrouillée. Tu dois retourner dans la salle des statues pour la récupérer.
+            'Si tu ne possèdes pas la clé': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
+          }
+
+          oOption = {
+            buttons: oBouton,
+            title: 'épreuve finale',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene5
 
         // Invoquer Fscene0 pour démarrer le jeu
         Fscene0()
