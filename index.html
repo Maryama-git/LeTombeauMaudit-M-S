@@ -42,6 +42,8 @@
       function () {
         // écrire le JQuery ici
         console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
+        // Formulaire
+        let nomJoueur = ''
         // Fstop
         let Fstop = function () {
           $('#idFX').remove()
@@ -102,10 +104,17 @@
           shtml += '<p>Tu incarnes un explorateur entré dans une pyramide à la recherche d\'un trésor.<br>La porte se referme derrière toi. <br> Pour sortir, tu dois traverser plusieurs salles, découvrir des indices,récupérer un objet indispensable et résoudre une dernière énigme avant que les murs ne t\'écrasent.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="logo.png"></center>'
+          // Pour demander le nom du joueur )
+          shtml += '<p>Quel est ton nom, explorateur ? <input type="text" id="idNom" placeholder="Entre ton nom"></p>'
           shtml += '</div>'
 
           let oBouton = {
-            'Départ': function () { $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove() },
+            'Départ': function () { 
+              nomJoueur = $('#idNom').val().trim() // lire ce que le joueur a tapé (avant de fermer le dialog)
+              if (nomJoueur === '') {               // vérifier que c'est pas vide
+                alert('Entre ton nom avant de partir, explorateur !')
+                return                      
+              } $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
             'Fin': function () { $(this).dialog('close').dialog('destroy').remove() }
           }
 

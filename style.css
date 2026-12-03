@@ -2,8 +2,137 @@ html {
   height: 100%;
   width: 100%;
 }
-/* après */
-body{
-  background-image:url('fond.png');
-  background-size:cover;
+
+body {
+  background-image: url('fond.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-color: #0d0a05; /* couleur de secours si l'image ne charge pas */
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* ---------- La boîte de dialogue (chaque scène) ---------- */
+.ui-dialog {
+  background: rgba(20, 14, 5, 0.94) !important;
+  border: 2px solid #c8a24a !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 10px rgba(200, 162, 74, 0.4) !important;
+  padding: 0 !important;
+}
+
+/* Barre de titre */
+.ui-dialog .ui-dialog-titlebar {
+  background: linear-gradient(#3a2c12, #1f1709) !important;
+  border: none !important;
+  border-bottom: 1px solid #c8a24a !important;
+  border-radius: 8px 8px 0 0 !important;
+  padding: 12px !important;
+}
+
+.ui-dialog .ui-dialog-title {
+  width: 100%;
+  text-align: center;
+  color: #e3c565 !important;
+  font-size: 1.3em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* Contenu (texte des scènes) */
+.ui-dialog .ui-dialog-content {
+  background: transparent !important;
+  color: #f3e9d2 !important;
+  font-size: 1.05em;
+  line-height: 1.6;
+  padding: 18px 22px !important;
+}
+
+/* Trait de séparation <hr> */
+.ui-dialog .ui-dialog-content hr {
+  border: none;
+  border-top: 1px solid #c8a24a;
+  opacity: 0.6;
+  margin: 14px 0;
+}
+
+/* Images des scènes */
+.ui-dialog .ui-dialog-content img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #c8a24a;
+  border-radius: 6px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Boutons de choix ---------- */
+.ui-dialog .ui-dialog-buttonpane {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(200, 162, 74, 0.4) !important;
+  padding: 10px !important;
+}
+
+.ui-dialog .ui-dialog-buttonpane button {
+  background: linear-gradient(#d4af37, #a9842f) !important;
+  color: #1a1206 !important;
+  border: 1px solid #e3c565 !important;
+  border-radius: 6px !important;
+  font-family: Georgia, serif !important;
+  font-weight: bold !important;
+  padding: 8px 16px !important;
+  margin: 4px !important;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.ui-dialog .ui-dialog-buttonpane button:hover {
+  box-shadow: 0 0 12px rgba(227, 197, 101, 0.8) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- Le champ "nom du joueur" (mon formulaire) ---------- */
+.ui-dialog .ui-dialog-content label {
+  color: #e3c565;
+  font-weight: bold;
+}
+
+.ui-dialog .ui-dialog-content input#idNom {
+  background: #0d0a05;
+  color: #f3e9d2;
+  border: 1px solid #c8a24a;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-family: Georgia, serif;
+  font-size: 1em;
+  margin-top: 6px;
+}
+
+.ui-dialog .ui-dialog-content input#idNom::placeholder {
+  color: #8a7c5c;
+}
+
+.ui-dialog .ui-dialog-content input#idNom:focus {
+  outline: none;
+  box-shadow: 0 0 8px rgba(227, 197, 101, 0.7);
+}
+
+/* ---------- Bouton Pause / Continue de la musique ---------- */
+#idBTzik {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1000;
+  background: rgba(20, 14, 5, 0.9);
+  color: #e3c565;
+  border: 1px solid #c8a24a;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+}
+
+#idBTzik:hover {
+  box-shadow: 0 0 10px rgba(227, 197, 101, 0.7);
 }
