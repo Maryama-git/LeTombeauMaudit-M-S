@@ -183,36 +183,6 @@
           $(shtml).dialog(oOption)
         } // fin Fscene2
 
-        // Fscene3 : le couloir des pièges (Scène 3 de l'arbre)
-        let Fscene3 = function () { // début Fscene3
-          // Stopper précédents sons
-          Fstop()
-          // Jouer les sons
-          Fplay('scene3_pieges.mp3')
-
-          let shtml = '<div>'
-          shtml += '<p>Le sol s\'est effondré. Seuls quelques blocs de pierre flottent au-dessus du vide.<br>Une voix résonne : « Pour traverser, donne le nom d\'un des deux pharaons qui gardent la salle des statues. »<br>Un mauvais nom et le bloc s\'enfonce...</p>'
-          shtml += '<hr/>'
-          shtml += '<center><img src="scene3.png"></center>'
-          shtml += '</div>'
-
-          oBouton = {
-            // Ensuite : Fscene4 (Répondre à une énigme)
-            'Traverser sur les blocs de pierre': function () { $(this).on('dialogclose', Fscene3b).dialog('close').dialog('destroy').remove() },
-            // Retour à la salle des statues
-            'Faire demi-tour et chercher un autre passage': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
-          }
-
-          oOption = {
-            buttons: oBouton,
-            title: 'Le couloir des pièges',
-            show: { effect: 'blind' },
-            width: 600
-          }
-
-          $(shtml).dialog(oOption)
-        } // fin Fscene3
-
         // Fscene3b : Résous l'énigme (Scène 3.bis de l'arbre)
         let Fscene3b = function () { // début Fscene3b
           // Stopper précédents sons
@@ -243,6 +213,36 @@
 
           $(shtml).dialog(oOption)
         } // fin Fscene3b
+
+        // Fscene3 : le couloir des pièges (Scène 3 de l'arbre)
+        let Fscene3 = function () { // début Fscene3
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene3_pieges.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Le sol s\'est effondré. Seuls quelques blocs de pierre flottent au-dessus du vide.<br>Une voix résonne : « Pour traverser, donne le nom d\'un des deux pharaons qui gardent la salle des statues. »<br>Un mauvais nom et le bloc s\'enfonce...</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene3.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+            // Ensuite : Fscene4 (Répondre à une énigme)
+            'Traverser sur les blocs de pierre': function () { $(this).on('dialogclose', Fscene3b).dialog('close').dialog('destroy').remove() },
+            // Retour à la salle des statues
+            'Faire demi-tour et chercher un autre passage': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
+          }
+
+          oOption = {
+            buttons: oBouton,
+            title: 'Le couloir des pièges',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene3
 
         // Fscene4 : la chambre des trésors (Scène 4 de l'arbre)
         let Fscene4 = function () { // début Fscene5
