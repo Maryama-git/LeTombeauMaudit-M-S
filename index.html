@@ -38,7 +38,7 @@
     $(document).ready(
       function () {
         // écrire le JQuery ici
-        console.log('*** JQuery ' + $.fn.jquery + ' prêt ***')
+        console.log('** JQuery ' + $.fn.jquery + ' prêt **')
         // Formulaire
         let nomJoueur = ''
         // Fstop
@@ -170,12 +170,12 @@
 
           let shtml = '<div>'
           shtml += '<p>Tu entres dans une immense salle gardée par deux statues de pharaons : Ramsès II et Toutânkhamon.<br>Sur le mur, un soleil est gravé dans la pierre. En dessous, tu peux lire :<br>« Lorsque l\'ombre envahira le tombeau, seul l\'astre du jour te montrera le chemin. »<br>Au pied d\'une statue, tu remarques également une clé en forme d\'ânkh, symbole égyptien de la vie. Elle pourrait t\'être utile plus tard.</p>'
-          shtml += '<hr/>'
+          shtml += '<hr/>' 
           shtml += '<center><img src="scene2.png"></center>'
           shtml += '</div>'
 
           oBouton = {
-            // Ramasser la clé : on reste dans la scène
+            // Ramasser la clé : on reste dans la scène 
             'Ramasser la clé d\'ânkh': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
             'Passage de gauche': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() },
             // Ensuite : Fscene4 (la chambre du trésor)
