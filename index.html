@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html>
 
-<!DOCTYPE html>
-<html>
-
 <head>
   <title>LE TOMBEAU MAUDIT</title>
   <meta charset="utf-8" />
@@ -110,11 +107,14 @@
 
           let oBouton = {
             'Départ': function () { 
-              nomJoueur = $('#idNom').val().trim() // lire ce que le joueur a tapé (avant de fermer le dialog)
-              if (nomJoueur === '') {               // vérifier que c'est pas vide
-                alert('Entre ton nom avant de partir, explorateur !')
-                return                      
-              } $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
+              nomJoueur = $('#idNom').val().trim() // lire ce que le joueur a tapé 
+                if (nomJoueur === '') {               // vérifier que c'est pas vide
+                $('<div><p>Entre ton nom avant de partir !</p></div>').dialog({ title: 'Attention' })
+                return
+              }
+              $('#idBandeau').remove()
+              $('body').append('<div id="idBandeau">Explorateur : ' + nomJoueur + '</div>')
+              $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
             'Fin': function () { $(this).dialog('close').dialog('destroy').remove() }
           }
 
@@ -161,7 +161,7 @@
           $(shtml).dialog(oOption)
         } // fin Fscene1
 
-        // Fscene2 : la salle des statues (Scène 2 de l'arbre)
+        // Fscene2 : la salle des statues (Scène 2 de l'arbre
         let Fscene2 = function () { // début Fscene2
           // Stopper précédents sons
           Fstop()
@@ -323,7 +323,7 @@
 
           oBouton = {
              // Si tu possèdes la clé : Tu l'insères dans la serrure. La porte s'active et les trois symboles s'illuminent.
-            'Si tu possèdes la clé': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
+            'Si tu possèdes la clé': function () { $(this).on('dialogclose', Fscene5b).dialog('close').dialog('destroy').remove() },
             // Si tu ne possèdes pas la clé : La porte reste verrouillée. Tu dois retourner dans la salle des statues pour la récupérer.
             'Si tu ne possèdes pas la clé': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
           }
