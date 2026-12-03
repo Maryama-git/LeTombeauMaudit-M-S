@@ -12,7 +12,7 @@ body {
   font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* ---------- La boîte de dialogue (chaque scène) ---------- */
+/* La boîte de dialogue (chaque scène) */
 .ui-dialog {
   background: rgba(20, 14, 5, 0.94) !important;
   border: 2px solid #c8a24a !important;
@@ -66,7 +66,7 @@ body {
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
 }
 
-/* ---------- Boutons de choix ---------- */
+/* Boutons de choix */
 .ui-dialog .ui-dialog-buttonpane {
   background: transparent !important;
   border: none !important;
@@ -92,7 +92,7 @@ body {
   transform: translateY(-1px);
 }
 
-/* ---------- Le champ "nom du joueur" (mon formulaire) ---------- */
+/* Le champ "nom du joueur" (mon formulaire)  */
 .ui-dialog .ui-dialog-content label {
   color: #e3c565;
   font-weight: bold;
@@ -118,7 +118,7 @@ body {
   box-shadow: 0 0 8px rgba(227, 197, 101, 0.7);
 }
 
-/* ---------- Bouton Pause / Continue de la musique ---------- */
+/*  Bouton Pause / Continue de la musique */
 #idBTzik {
   position: fixed;
   top: 14px;
@@ -137,7 +137,7 @@ body {
   box-shadow: 0 0 10px rgba(227, 197, 101, 0.7);
 }
 
-/* ---------- Bandeau du nom du joueur (mon formulaire) ---------- */
+/* Bandeau du nom du joueur (mon formulaire) */
 #idBandeau {
   position: fixed;
   top: 14px;
