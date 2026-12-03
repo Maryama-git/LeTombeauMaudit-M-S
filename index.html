@@ -192,7 +192,7 @@
           $(shtml).dialog(oOption)
         } // fin Fscene2
 
-        // Fscene3b : Résous l'énigme (Scène 3.bis de l'arbre)
+        // Fscene3b : Le couloir des pièges (Scène 3.bis de l'arbre)
         let Fscene3b = function () { // début Fscene3b
           // Stopper précédents sons
           Fstop()
@@ -253,7 +253,7 @@
           $(shtml).dialog(oOption)
         } // fin Fscene3
 
-        // Fscene4 : la chambre des trésors (Scène 4 de l'arbre)
+        // Fscene4 : La chambre du trésor (Scène 4 de l'arbre)
         let Fscene4 = function () { // début Fscene4
           // Stopper précédents sons
           Fstop()
@@ -268,7 +268,7 @@
 
           oBouton = {
              // Mauvaise réponse : Défaite
-            'Prendre le scarabée': function () { $(this).on('dialogclose', Fscene6).dialog('close').dialog('destroy').remove() },
+            'Prendre le scarabée': function () { $(this).on('dialogclose', Fscene4d).dialog('close').dialog('destroy').remove() },
             // Bonnes réponses : Laisser le scarabée et continuer
             'Laisser le scarabée et continuer': function () { $(this).on('dialogclose', Fscene5).dialog('close').dialog('destroy').remove() },
              // Retourner explorer les autres salles
@@ -277,20 +277,43 @@
 
           oOption = {
             buttons: oBouton,
-            title: 'La chambre des trésors',
+            title: 'La chambre du trésor',
             show: { effect: 'blind' },
             width: 600
           }
 
           $(shtml).dialog(oOption)
         } // fin Fscene4
+
+              // Fscene4d : La chambre du trésor défaite (Scène 4 (Défaite) de l'arbre)
+        let Fscene4d = function () { // début Fscene4d
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene4_defaite.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>À trop vouloir posséder, on finit par tout perdre.<br>Un mécanisme se déclenche et le plafond s\'effondre sur toi.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene4_defaite.png"></center>'
+          shtml += '</div>'
+
+          oOption = {
+            buttons: oBouton,
+            title: 'La chambre du trésor défaite',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene4d
         
-        // Fscene5 : épreuve finale (Scène 5 de l'arbre)
+        // Fscene5 : La porte du pharaon (Scène 5 de l'arbre)
         let Fscene5 = function () { // début Fscene5
           // Stopper précédents sons
           Fstop()
           // Jouer les sons
-          Fplay('scene5_chrono.mp3')
+          Fplay('')
 
           let shtml = '<div>'
           shtml += '<p>Tu arrives devant une immense porte de pierre ornée de trois symboles : un soleil, un serpent et un œil.<br>Au centre de la porte se trouve une serrure en forme d\'ânkh.</p>'
@@ -307,13 +330,91 @@
 
           oOption = {
             buttons: oBouton,
-            title: 'épreuve finale',
+            title: 'La porte du pharaon',
             show: { effect: 'blind' },
             width: 600
           }
 
           $(shtml).dialog(oOption)
         } // fin Fscene5
+
+        // Fscene5b : La porte du pharaon (Scène 5.bis de l'arbre)
+        let Fscene5b = function () { // début Fscene5b
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene5_chrono.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Une fois la porte activée, les murs commencent à trembler et se rapprochent lentement.<br>Une voix résonne :<br>« Le jugement du pharaon a commencé. Choisis le symbole qui te permettra de quitter ce tombeau. »<br>Tu as 15 secondes pour répondre !</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene5.png"></center>'
+          shtml += '</div>'
+
+          oBouton = {
+             // Le soleil
+            'Le soleil': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+            // Le serpent
+            'Le serpent': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+            // L'œil
+            'L\'œil': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+          }
+
+          oOption = {
+            buttons: oBouton,
+            title: 'La porte du pharaon',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene5b
+        
+        // Fscene6v : Fin (Victoire) (Scène 6 (victoire) de l'arbre)
+        let Fscene6v = function () { // début Fscene6v
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene6_victoire.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Tu touches le symbole du soleil. Les murs s\'immobilisent et la porte s\'ouvre lentement.<br>La lumière du désert apparaît devant toi.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene6_victoire.png"></center>'
+          shtml += '</div>'
+
+          oOption = {
+            buttons: oBouton,
+            title: 'Fin (Victoire)',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene6v
+
+        // Fscene6d : Fin (Défaite) (Scène 6 (Défaite) de l'arbre)
+        let Fscene6d = function () { // début Fscene6d
+          // Stopper précédents sons
+          Fstop()
+          // Jouer les sons
+          Fplay('scene6_defaite.mp3')
+
+          let shtml = '<div>'
+          shtml += '<p>Tu choisis le mauvais symbole, ou le temps s\'écoule.<br>Les murs continuent de se rapprocher, et la pièce est plongée dans l\'obscurité.</p>'
+          shtml += '<hr/>'
+          shtml += '<center><img src="scene6_defaite.png"></center>'
+          shtml += '</div>'
+
+          oOption = {
+            buttons: oBouton,
+            title: 'Fin (Défaite)',
+            show: { effect: 'blind' },
+            width: 600
+          }
+
+          $(shtml).dialog(oOption)
+        } // fin Fscene6d
 
         // Invoquer Fscene0 pour démarrer le jeu
         Fscene0()
