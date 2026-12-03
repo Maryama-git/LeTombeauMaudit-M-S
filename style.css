@@ -136,3 +136,19 @@ body {
 #idBTzik:hover {
   box-shadow: 0 0 10px rgba(227, 197, 101, 0.7);
 }
+
+/* ---------- Bandeau du nom du joueur (mon formulaire) ---------- */
+#idBandeau {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1000;
+  background: rgba(20, 14, 5, 0.9);
+  color: #e3c565;
+  border: 1px solid #c8a24a;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+}

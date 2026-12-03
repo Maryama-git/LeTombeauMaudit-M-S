@@ -294,6 +294,7 @@
 
           let shtml = '<div>'
           shtml += '<p>À trop vouloir posséder, on finit par tout perdre.<br>Un mécanisme se déclenche et le plafond s\'effondre sur toi.</p>'
+          shtml += '<p>Fin de l\'aventure pour toi, ' + nomJoueur + '.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene4_defaite.png"></center>'
           shtml += '</div>'
@@ -359,7 +360,7 @@
              // Le soleil
             'Le soleil': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
             // Le serpent
-            'Le serpent': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+            'Le serpent': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
             // L'œil
             'L\'œil': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
           }
@@ -383,6 +384,7 @@
 
           let shtml = '<div>'
           shtml += '<p>Tu touches le symbole du soleil. Les murs s\'immobilisent et la porte s\'ouvre lentement.<br>La lumière du désert apparaît devant toi.</p>'
+          shtml += '<p>Bravo ' + nomJoueur + ', tu as survécu au tombeau maudit !</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_victoire.png"></center>'
           shtml += '</div>'
@@ -410,6 +412,7 @@
 
           let shtml = '<div>'
           shtml += '<p>Tu choisis le mauvais symbole, ou le temps s\'écoule.<br>Les murs continuent de se rapprocher, et la pièce est plongée dans l\'obscurité.</p>'
+          shtml += '<p>Fin de l\'aventure pour toi, ' + nomJoueur + '.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_defaite.png"></center>'
           shtml += '</div>'
