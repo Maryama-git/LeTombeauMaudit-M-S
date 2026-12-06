@@ -146,12 +146,12 @@
           shtml += '<center><img src="scene1.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             'Couloir éclairé': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
             'Couloir sombre': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'L\'entrée de la pyramide',
             show: { effect: 'blind' },
@@ -174,7 +174,7 @@
           shtml += '<center><img src="scene2.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             // Ramasser la clé : on reste dans la scène 
             'Ramasser la clé d\'ânkh': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
             'Passage de gauche': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() },
@@ -182,7 +182,7 @@
             'Passage de droite': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'La salle des statues',
             show: { effect: 'blind' },
@@ -205,7 +205,7 @@
           shtml += '<center><img src="scene3_bis.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             // Bonnes réponses : Ensuite : Fscene4 (la chambre du trésor)
             'Ramsès II': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
             'Toutânkhamon': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() },
@@ -213,7 +213,7 @@
             'Khéops': function () { $(this).on('dialogclose', Fscene3b).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'Le couloir des pièges',
             show: { effect: 'blind' },
@@ -236,14 +236,14 @@
           shtml += '<center><img src="scene3.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             // Ensuite : Fscene4 (Répondre à une énigme)
             'Traverser sur les blocs de pierre': function () { $(this).on('dialogclose', Fscene3b).dialog('close').dialog('destroy').remove() },
             // Retour à la salle des statues
             'Faire demi-tour et chercher un autre passage': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'Le couloir des pièges',
             show: { effect: 'blind' },
@@ -266,7 +266,7 @@
           shtml += '<center><img src="scene4.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
              // Mauvaise réponse : Défaite
             'Prendre le scarabée': function () { $(this).on('dialogclose', Fscene4d).dialog('close').dialog('destroy').remove() },
             // Bonnes réponses : Laisser le scarabée et continuer
@@ -275,7 +275,7 @@
             'Faire demi-tour': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
           }
 
-          oOption = {
+          let Option = {
             buttons: oBouton,
             title: 'La chambre du trésor',
             show: { effect: 'blind' },
@@ -299,11 +299,11 @@
           shtml += '<center><img src="scene4_defaite.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'La chambre du trésor défaite',
             show: { effect: 'blind' },
@@ -324,14 +324,14 @@
           shtml += '<center><img src="scene5.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
              // Si tu possèdes la clé : Tu l'insères dans la serrure. La porte s'active et les trois symboles s'illuminent.
             'Si tu possèdes la clé': function () { $(this).on('dialogclose', Fscene5b).dialog('close').dialog('destroy').remove() },
             // Si tu ne possèdes pas la clé : La porte reste verrouillée. Tu dois retourner dans la salle des statues pour la récupérer.
             'Si tu ne possèdes pas la clé': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'La porte du pharaon',
             show: { effect: 'blind' },
@@ -354,7 +354,7 @@
           shtml += '<center><img src="scene5.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
              // Le soleil
             'Le soleil': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
             // Le serpent
@@ -363,7 +363,7 @@
             'L\'œil': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'La porte du pharaon',
             show: { effect: 'blind' },
@@ -387,11 +387,11 @@
           shtml += '<center><img src="scene6_victoire.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'Fin (Victoire)',
             show: { effect: 'blind' },
@@ -415,11 +415,11 @@
           shtml += '<center><img src="scene6_defaite.png"></center>'
           shtml += '</div>'
 
-          oBouton = {
+          let oBouton = {
             'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
           }
 
-          oOption = {
+          let oOption = {
             buttons: oBouton,
             title: 'Fin (Défaite)',
             show: { effect: 'blind' },
