@@ -354,13 +354,15 @@
           shtml += '<center><img src="scene5.png"></center>'
           shtml += '</div>'
 
+          let minuteur
+
           let oBouton = {
-             // Le soleil
-            'Le soleil': function () { $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+             // Le soleil (clearTimeout : on arrête le chrono dès qu'on répond)
+            'Le soleil': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
             // Le serpent
-            'Le serpent': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            'Le serpent': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
             // L'œil
-            'L\'œil': function () { $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            'L\'œil': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
           }
 
           let oOption = {
@@ -370,7 +372,12 @@
             width: 600
           }
 
-          $(shtml).dialog(oOption)
+          let oDialog = $(shtml).dialog(oOption)
+
+          // chrono de 15 secondes, defaite (Fscene6d) si le temps s'ecoule 
+          minuteur = setTimeout(function () {
+            oDialog.on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove()
+          }, 15000)
         } // fin Fscene5b
         
         // Fscene6v : Fin (Victoire) (Scène 6 (victoire) de l'arbre)
