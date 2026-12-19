@@ -43,6 +43,8 @@
         let nomJoueur = ''
         // inventaire : true quand la clé d'ânkh est ramassée 
         let aLaCle = false
+        //score : nombre d'étapes explorées
+        let score = 0
         // Fstop
         let Fstop = function () {
           $('#idFX').remove()
@@ -102,6 +104,9 @@
           aLaCle = false
           $('#idObjets').remove()
 
+          // remettre le score à zéro 
+          score = 0
+
           let shtml = '<div>'
           shtml += '<p>Tu incarnes un explorateur entré dans une pyramide à la recherche d\'un trésor.<br>La porte se referme derrière toi. <br> Pour sortir, tu dois traverser plusieurs salles, découvrir des indices,récupérer un objet indispensable et résoudre une dernière énigme avant que les murs ne t\'écrasent.</p>'
           shtml += '<hr/>'
@@ -144,6 +149,7 @@
           FplayZIK()
           // Jouer le bruit de la scene 
           Fplay('scene1_porte.mp3')
+          score = score + 1 // +1 étape explorée 
 
           let shtml = '<div>'
           shtml += '<p>La porte se referme derrière toi dans un grand bruit.<br>Devant toi, deux couloirs : l\'un est éclairé par des torches, l\'autre est plongé dans le noir.</p>'
@@ -172,6 +178,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene2_torches.mp3')
+          score = score + 1 // +1 étape explorée 
 
           let shtml = '<div>'
           shtml += '<p>Tu entres dans une immense salle gardée par deux statues de pharaons : Ramsès II et Toutânkhamon.<br>Sur le mur, un soleil est gravé dans la pierre. En dessous, tu peux lire :<br>« Lorsque l\'ombre envahira le tombeau, seul l\'astre du jour te montrera le chemin. »<br>Au pied d\'une statue, tu remarques également une clé en forme d\'ânkh, symbole égyptien de la vie. Elle pourrait t\'être utile plus tard.</p>'
@@ -203,6 +210,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene3_bis.mp3')
+          score = score + 1 // +1 étape explorée
 
           let shtml = '<div>'
           shtml += '<p>Donne le nom d’un des deux pharaons qui gardent la salle des statues.</p>'
@@ -234,6 +242,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene3_pieges.mp3')
+          score = score + 1 // +1 étape explorée
 
           let shtml = '<div>'
           shtml += '<p>Le sol s\'est effondré. Seuls quelques blocs de pierre flottent au-dessus du vide.<br>Une voix résonne : « Pour traverser, donne le nom d\'un des deux pharaons qui gardent la salle des statues. »<br>Un mauvais nom et le bloc s\'enfonce...</p>'
@@ -264,6 +273,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene4_tresor.mp3')
+          score = score + 1 // +1 étape explorée
 
           let shtml = '<div>'
           shtml += '<p>Tu arrives dans une salle remplie de pièces d\'or et d\'objets précieux.<br>Au centre se trouve un magnifique scarabée doré posé sur un autel.<br>Le scarabée semble particulièrement précieux, mais un passage au fond de la salle semble mener vers la sortie.</p>'
@@ -300,6 +310,8 @@
           let shtml = '<div>'
           shtml += '<p>À trop vouloir posséder, on finit par tout perdre.<br>Un mécanisme se déclenche et le plafond s\'effondre sur toi.</p>'
           shtml += '<p>Fin de l\'aventure pour toi, ' + nomJoueur + '.</p>'
+          // Afficher le score (nombre d'étapes explorées) 
+          shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene4_defaite.png"></center>'
           shtml += '</div>'
@@ -321,6 +333,7 @@
         let Fscene5 = function () { // début Fscene5
           // Stopper précédents sons
           Fstop()
+          score = score + 1 // +1 étape explorée
 
           let shtml = '<div>'
           shtml += '<p>Tu arrives devant une immense porte de pierre ornée de trois symboles : un soleil, un serpent et un œil.<br>Au centre de la porte se trouve une serrure en forme d\'ânkh.</p>'
@@ -353,6 +366,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene5_chrono.mp3')
+          score = score + 1 // +1 étape explorée
 
           let shtml = '<div>'
           shtml += '<p>Une fois la porte activée, les murs commencent à trembler et se rapprochent lentement.<br>Une voix résonne :<br>« Le jugement du pharaon a commencé. Choisis le symbole qui te permettra de quitter ce tombeau. »<br>Tu as 15 secondes pour répondre !</p>'
@@ -404,6 +418,8 @@
           let shtml = '<div>'
           shtml += '<p>Tu touches le symbole du soleil. Les murs s\'immobilisent et la porte s\'ouvre lentement.<br>La lumière du désert apparaît devant toi.</p>'
           shtml += '<p>Bravo ' + nomJoueur + ', tu as survécu au tombeau maudit !</p>'
+          // Afficher le score (nombre d'étapes explorées) 
+          shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_victoire.png"></center>'
           shtml += '</div>'
@@ -432,6 +448,8 @@
           let shtml = '<div>'
           shtml += '<p>Tu choisis le mauvais symbole, ou le temps s\'écoule.<br>Les murs continuent de se rapprocher, et la pièce est plongée dans l\'obscurité.</p>'
           shtml += '<p>Fin de l\'aventure pour toi, ' + nomJoueur + '.</p>'
+          // Afficher le score (nombre d'étapes explorées) 
+          shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_defaite.png"></center>'
           shtml += '</div>'
