@@ -41,6 +41,8 @@
         console.log('** JQuery ' + $.fn.jquery + ' prêt **')
         // Formulaire
         let nomJoueur = ''
+        // inventaire : true quand la clé d'ânkh est ramassée 
+        let aLaCle = false
         // Fstop
         let Fstop = function () {
           $('#idFX').remove()
@@ -96,25 +98,28 @@
           FstopZIK()
           // Stopper le son
           Fstop()
+          // réinitialiser l'inventaire
+          aLaCle = false
+          $('#idObjets').remove()
 
           let shtml = '<div>'
           shtml += '<p>Tu incarnes un explorateur entré dans une pyramide à la recherche d\'un trésor.<br>La porte se referme derrière toi. <br> Pour sortir, tu dois traverser plusieurs salles, découvrir des indices,récupérer un objet indispensable et résoudre une dernière énigme avant que les murs ne t\'écrasent.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="logo.png"></center>'
-          // Pour demander le nom du joueur )
+          // Pour demander le nom du joueur 
           shtml += '<p>Quel est ton nom, explorateur ? <input type="text" id="idNom" placeholder="Entre ton nom"></p>'
           shtml += '</div>'
 
           let oBouton = {
             'Départ': function () { 
               nomJoueur = $('#idNom').val().trim() // lire ce que le joueur a tapé 
-                if (nomJoueur === '') {               // vérifier que c'est pas vide
+                if (nomJoueur === '') { // vérifier que c'est pas vide
                 $('<div><p>Entre ton nom avant de partir !</p></div>').dialog({ title: 'Attention' })
                 return
               }
-              $('#idBandeau').remove()
-              $('body').append('<div id="idBandeau">Explorateur : ' + nomJoueur + '</div>')
-              $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
+            $('#idBandeau').remove()
+            $('body').append('<div id="idBandeau">Explorateur : ' + nomJoueur + '</div>')
+            $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
             'Fin': function () { $(this).dialog('close').dialog('destroy').remove() }
           }
 
@@ -175,8 +180,8 @@
           shtml += '</div>'
 
           let oBouton = {
-            // Ramasser la clé : on reste dans la scène 
-            'Ramasser la clé d\'ânkh': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
+            //ramasser la clé : on la mémorise et en plus le bandeau d'objets en haut 
+            'Ramasser la clé d\'ânkh': function () { aLaCle = true; $('#idObjets').remove(); $('body').append('<div id="idObjets">Objets : 🔑 clé d\'ânkh</div>'); $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
             'Passage de gauche': function () { $(this).on('dialogclose', Fscene3).dialog('close').dialog('destroy').remove() },
             // Ensuite : Fscene4 (la chambre du trésor)
             'Passage de droite': function () { $(this).on('dialogclose', Fscene4).dialog('close').dialog('destroy').remove() }
@@ -323,12 +328,14 @@
           shtml += '<center><img src="scene5.png"></center>'
           shtml += '</div>'
 
-          let oBouton = {
-             // Si tu possèdes la clé : Tu l'insères dans la serrure. La porte s'active et les trois symboles s'illuminent.
-            'Si tu possèdes la clé': function () { $(this).on('dialogclose', Fscene5b).dialog('close').dialog('destroy').remove() },
-            // Si tu ne possèdes pas la clé : La porte reste verrouillée. Tu dois retourner dans la salle des statues pour la récupérer.
-            'Si tu ne possèdes pas la clé': function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove() },
+          // système d'objets : le bouton "Utiliser la clé" n'apparaît que si on l'a ramassée 
+          let oBouton = {}
+          if (aLaCle) {
+            // On possède la clé : bouton supplémentaire pour l'utiliser
+            oBouton['Utiliser la clé d\'ânkh'] = function () { $(this).on('dialogclose', Fscene5b).dialog('close').dialog('destroy').remove()}
           }
+          // Dans tous les cas : retourner à la salle des statues (pour récupérer la clé si besoin)
+          oBouton['Retourner à la salle des statues'] = function () { $(this).on('dialogclose', Fscene2).dialog('close').dialog('destroy').remove()}
 
           let oOption = {
             buttons: oBouton,
@@ -361,7 +368,7 @@
           let secondes = 15
 
           let oBouton = {
-            // Le soleil : bonne réponse, on arrête le chrono et le sablier
+            // Le soleil : bonne réponse : on arrête le chrono et le sablier
             'Le soleil': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
             // Le serpent : mauvaise réponse
             'Le serpent': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
@@ -382,7 +389,7 @@
           sablier = setInterval(function () { secondes = secondes - 1
           $('#idSablier').html('⏳ Temps restant : ' + secondes + ' s')}, 1000)
 
-          // chrono 15 s (setTimeout), declenche un clic sur un bouton perdant 
+          // chrono 15 s : declenche un clic sur un bouton perdant 
           minuteur = setTimeout(function () { clearInterval(sablier)
           $("button:contains('Le serpent')").trigger("click")}, 15000)
         } // fin Fscene5b

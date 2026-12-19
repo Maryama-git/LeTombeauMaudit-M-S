@@ -152,3 +152,18 @@ body {
   font-weight: bold;
   letter-spacing: 1px;
 }
+
+/* Bandeau des objets ramassés (clé d'ânkh) - sous le bandeau du nom */
+#idObjets {
+  position: fixed;
+  top: 56px;
+  left: 14px;
+  z-index: 1000;
+  background: rgba(20, 14, 5, 0.9);
+  color: #e3c565;
+  border: 1px solid #c8a24a;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+}
