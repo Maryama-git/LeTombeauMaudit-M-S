@@ -285,7 +285,7 @@
           $(shtml).dialog(oOption)
         } // fin Fscene4
 
-              // Fscene4d : La chambre du trésor défaite (Scène 4 (Défaite) de l'arbre)
+        // Fscene4d : La chambre du trésor défaite (Scène 4 (Défaite) de l'arbre)
         let Fscene4d = function () { // début Fscene4d
           // Stopper précédents sons
           Fstop()
@@ -299,8 +299,7 @@
           shtml += '<center><img src="scene4_defaite.png"></center>'
           shtml += '</div>'
 
-          let oBouton = {
-            'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
+          let oBouton = { 'Rejouer': function () { $(this).on('dialogclose', Fscene0).dialog('close').dialog('destroy').remove() }
           }
 
           let oOption = {
@@ -350,19 +349,24 @@
 
           let shtml = '<div>'
           shtml += '<p>Une fois la porte activée, les murs commencent à trembler et se rapprochent lentement.<br>Une voix résonne :<br>« Le jugement du pharaon a commencé. Choisis le symbole qui te permettra de quitter ce tombeau. »<br>Tu as 15 secondes pour répondre !</p>'
+          // sablier visuel (compte à rebours affiché) 
+          shtml += '<p id="idSablier">⏳ Temps restant : 15 s</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene5.png"></center>'
           shtml += '</div>'
 
+          //variables du chrono (minuteur) et du sablier (decompte)
           let minuteur
+          let sablier
+          let secondes = 15
 
           let oBouton = {
-             // Le soleil (clearTimeout : on arrête le chrono dès qu'on répond)
-            'Le soleil': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
-            // Le serpent
-            'Le serpent': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
-            // L'œil
-            'L\'œil': function () { clearTimeout(minuteur); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            // Le soleil : bonne réponse, on arrête le chrono et le sablier
+            'Le soleil': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+            // Le serpent : mauvaise réponse
+            'Le serpent': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            // L'œil : mauvaise réponse
+            'L\'œil': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
           }
 
           let oOption = {
@@ -372,12 +376,15 @@
             width: 600
           }
 
-          let oDialog = $(shtml).dialog(oOption)
+          $(shtml).dialog(oOption)
 
-          // chrono de 15 secondes, defaite (Fscene6d) si le temps s'ecoule 
-          minuteur = setTimeout(function () {
-            oDialog.on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove()
-          }, 15000)
+          // sablier visuel qui décompte chaque seconde
+          sablier = setInterval(function () { secondes = secondes - 1
+          $('#idSablier').html('⏳ Temps restant : ' + secondes + ' s')}, 1000)
+
+          // chrono 15 s (setTimeout), declenche un clic sur un bouton perdant 
+          minuteur = setTimeout(function () { clearInterval(sablier)
+          $("button:contains('Le serpent')").trigger("click")}, 15000)
         } // fin Fscene5b
         
         // Fscene6v : Fin (Victoire) (Scène 6 (victoire) de l'arbre)
