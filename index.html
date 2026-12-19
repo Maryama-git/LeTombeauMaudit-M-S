@@ -28,8 +28,11 @@
   type="image/png" 
   fetchpriority="high">
 
-   <!-- preload de la courte animation (diffusée dans une scène) -->
-  <link rel="preload" href="animation.gif" as="image" type="image/gif" fetchpriority="high">
+   <!-- preload de la courte animation -->
+  <link rel="preload" href="animation1.gif" as="image" type="image/gif" fetchpriority="high">
+  <link rel="preload" href="animation4.gif" as="image" type="image/gif" fetchpriority="high">
+  <link rel="preload" href="animation5.gif" as="image" type="image/gif" fetchpriority="high">
+
 
 </head>
 
@@ -165,7 +168,7 @@
           let shtml = '<div>'
           shtml += '<p>La porte se referme derrière toi dans un grand bruit.<br>Devant toi, deux couloirs : l\'un est éclairé par des torches, l\'autre est plongé dans le noir.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="animation.gif" alt="animation"></center>'
+          shtml += '<center><img src="animation1.gif" alt="animation"></center>'
           shtml += '</div>'
 
           let oBouton = {
@@ -289,7 +292,7 @@
           let shtml = '<div>'
           shtml += '<p>Tu arrives dans une salle remplie de pièces d\'or et d\'objets précieux.<br>Au centre se trouve un magnifique scarabée doré posé sur un autel.<br>Le scarabée semble particulièrement précieux, mais un passage au fond de la salle semble mener vers la sortie.</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="scene4.png"></center>'
+          shtml += '<center><img src="animation4.gif" alt="animation"></center>'
           shtml += '</div>'
 
           let oBouton = {
@@ -384,7 +387,7 @@
           // sablier visuel (compte à rebours affiché) 
           shtml += '<p id="idSablier">⏳ Temps restant : 15 s</p>'
           shtml += '<hr/>'
-          shtml += '<center><img src="scene5.png"></center>'
+          shtml += '<center><img src="animation5.gif" alt="animation"></center>'
           shtml += '</div>'
 
           //variables du chrono (minuteur) et du sablier (decompte)
