@@ -28,6 +28,9 @@
   type="image/png" 
   fetchpriority="high">
 
+   <!-- preload de la courte animation (diffusée dans une scène) -->
+  <link rel="preload" href="animation.gif" as="image" type="image/gif" fetchpriority="high">
+
 </head>
 
 <body>
@@ -163,6 +166,7 @@
           shtml += '<p>La porte se referme derrière toi dans un grand bruit.<br>Devant toi, deux couloirs : l\'un est éclairé par des torches, l\'autre est plongé dans le noir.</p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene1.png"></center>'
+          shtml += '<center><img src="animation.gif" alt="animation" width="200"></center>'
           shtml += '</div>'
 
           let oBouton = {
