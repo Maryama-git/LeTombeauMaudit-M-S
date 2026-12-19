@@ -167,3 +167,18 @@ body {
   font-family: Georgia, serif;
   letter-spacing: 1px;
 }
+
+/* Bandeau du score en temps réel - sous le bandeau des objets */
+#idScore {
+  position: fixed;
+  top: 98px;
+  left: 14px;
+  z-index: 1000;
+  background: rgba(20, 14, 5, 0.9);
+  color: #e3c565;
+  border: 1px solid #c8a24a;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: Georgia, serif;
+  letter-spacing: 1px;
+}
