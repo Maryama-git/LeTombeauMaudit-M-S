@@ -52,6 +52,8 @@
         let aLaCle = false
         //score : nombre d'étapes explorées
         let score = 0
+        // salles déjà comptées 
+        let scenesVues = {}
         // Fstop
         let Fstop = function () {
           $('#idFX').remove()
@@ -101,11 +103,15 @@
           $('#idZIK').remove()
         } //fin FstopZIK
 
-        //FplusScore : +1 au score et met à jour le bandeau en haut à gauche
-        let FplusScore = function () {
-          score = score + 1
-          $('#idScore').remove()
-          $('body').append('<div id="idScore">⭐ Score : ' + score + '</div>')
+        //FplusScore : +1 au score (une seule fois par salle) et met à jour le bandeau
+        let FplusScore = function (Pscene) {
+          // compte la salle que si elle n'a pas déjà été comptée
+          if (scenesVues[Pscene] !== true) {
+            scenesVues[Pscene] = true
+            score = score + 1
+            $('#idScore').remove()
+            $('body').append('<div id="idScore">⭐ Score : ' + score + '</div>')
+          }
         } //fin FplusScore
 
         // Debut de Fscene0 
@@ -118,9 +124,11 @@
           aLaCle = false
           $('#idObjets').remove()
 
-          // remettre le score à zéro 
+          // remettre le score à zéro
           score = 0
+          scenesVues = {}
           $('#idScore').remove()
+          // remettre le score à zéro 
 
           let shtml = '<div>'
           shtml += '<p>Tu incarnes un explorateur entré dans une pyramide à la recherche d\'un trésor.<br>La porte se referme derrière toi. <br> Pour sortir, tu dois traverser plusieurs salles, découvrir des indices, récupérer un objet indispensable et résoudre une dernière énigme avant que les murs ne t\'écrasent.</p>'
@@ -164,7 +172,7 @@
           FplayZIK()
           // Jouer le bruit de la scene 
           Fplay('scene1_porte.mp3')
-          FplusScore() // +1 étape et met à jour le bandeau)
+          FplusScore('scene1') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Un grand fracas résonne dans ton dos.<br>Devant toi, deux couloirs : l\'un est éclairé par des torches, l\'autre est plongé dans le noir.</p>'
@@ -193,7 +201,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene2_torches.mp3')
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene2') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Tu entres dans une immense salle gardée par deux statues de pharaons : Ramsès II et Toutânkhamon.<br>Sur le mur, un soleil est gravé dans la pierre. En dessous, tu peux lire :<br>« Lorsque l\'ombre envahira le tombeau, seul l\'astre du jour te montrera le chemin. »<br>Au pied d\'une statue, tu remarques également une clé en forme d\'ânkh, symbole égyptien de la vie. Elle pourrait t\'être utile plus tard.</p>'
@@ -225,7 +233,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene3_bis.mp3')
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene3b') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Tu as franchi le gouffre. Face à toi, un mur gravé porte deux cartouches de pharaons.<br>« Donne le nom d\'un des deux pharaons qui gardent la salle des statues. »</p>'
@@ -257,7 +265,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene3_pieges.mp3')
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene3') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Le sol s\'est effondré. Seuls quelques blocs de pierre flottent au-dessus du vide, et le fond du gouffre se perd dans l\'obscurité.<br>Un seul moyen d\'avancer : traverser prudemment sur les blocs. Mais un faux pas, et tu bascules dans le vide...</p>'
@@ -288,7 +296,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene4_tresor.mp3')
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene4') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Tu arrives dans une salle remplie de pièces d\'or et d\'objets précieux.<br>Au centre se trouve un magnifique scarabée doré posé sur un autel.<br>Le scarabée semble particulièrement précieux, mais un passage au fond de la salle semble mener vers la sortie.</p>'
@@ -331,7 +339,7 @@
           shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
           // Mention selon le score (défaite)
           let mention = ''
-          if (score >= 7) { mention = 'Tu avais pourtant bien exploré le tombeau… la sortie était proche !' }
+          if (score >= 5) { mention = 'Tu avais pourtant bien exploré le tombeau… la sortie était proche !' }
           else { mention = 'Le tombeau t\'a englouti avant que tu n\'en perces les secrets.' }
           shtml += '<p><b>' + mention + '</b></p>'
           shtml += '<hr/>'
@@ -355,7 +363,7 @@
         let Fscene5 = function () { // début Fscene5
           // Stopper précédents sons
           Fstop()
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene5') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Tu arrives devant une immense porte de pierre ornée de trois symboles : un soleil, un serpent et un œil.<br>Au centre de la porte se trouve une serrure en forme d\'ânkh.</p>'
@@ -388,7 +396,7 @@
           Fstop()
           // Jouer les sons
           Fplay('scene5_chrono.mp3')
-          FplusScore() // +1 étape explorée et met à jour le bandeau
+          FplusScore('scene5b') // +1 salle (une seule fois) et met à jour le bandeau
 
           let shtml = '<div>'
           shtml += '<p>Une fois la porte activée, les murs commencent à trembler et se rapprochent lentement.<br>Une voix résonne :<br>« Le jugement du pharaon a commencé. Choisis le symbole qui te permettra de quitter ce tombeau. »<br>Tu as 15 secondes pour répondre !</p>'
@@ -450,8 +458,8 @@
           shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
           // mention selon le score (le score récompense l'exploration) 
           let mention = ''
-          if (score >= 9) { mention = '🏆 Explorateur légendaire ! Tu as fouillé le tombeau de fond en comble.' }
-          else if (score >= 7) { mention = 'Tu t\'en sors bien, mais quelques salles te sont restées inconnues.' }
+          if (score >= 7) { mention = '🏆 Explorateur légendaire ! Tu as fouillé le tombeau de fond en comble.' }
+          else if (score >= 6) { mention = 'Tu t\'en sors bien, mais quelques salles te sont restées inconnues.' }
           else { mention = 'Tu as filé droit vers la sortie… beaucoup de trésors t\'ont échappé !' }
           shtml += '<p><b>' + mention + '</b></p>'
           shtml += '<hr/>'
