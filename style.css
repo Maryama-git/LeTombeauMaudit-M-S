@@ -60,11 +60,13 @@ body {
 /* Images des scènes */
 .ui-dialog .ui-dialog-content img {
   max-width: 100%;
-  height: auto;
+  width: auto;
+  height: 200px;          /* hauteur fixe : réserve l'espace -> plus de décalage vers le bas */
   border: 2px solid #c8a24a;
   border-radius: 6px;
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
 }
+
 
 /* Boutons de choix */
 .ui-dialog .ui-dialog-buttonpane {
