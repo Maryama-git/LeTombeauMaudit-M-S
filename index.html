@@ -104,7 +104,7 @@
         let FplusScore = function () {
           score = score + 1
           $('#idScore').remove()
-          $('body').append('<div id="idScore">Score : ' + score + '</div>')
+          $('body').append('<div id="idScore">⭐ Score : ' + score + '</div>')
         } //fin FplusScore
 
         // Debut de Fscene0 
@@ -137,7 +137,7 @@
                 return
               }
             $('#idBandeau').remove()
-            $('body').append('<div id="idBandeau">Explorateur : ' + nomJoueur + '</div>')
+            $('body').append('<div id="idBandeau">🧭 Explorateur : ' + nomJoueur + '</div>')
             $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
             'Fin': function () { $(this).dialog('close').dialog('destroy').remove() }
           }
