@@ -436,8 +436,14 @@
           let shtml = '<div>'
           shtml += '<p>Tu touches le symbole du soleil. Les murs s\'immobilisent et la porte s\'ouvre lentement.<br>La lumière du désert apparaît devant toi.</p>'
           shtml += '<p>Bravo ' + nomJoueur + ', tu as survécu au tombeau maudit !</p>'
-          // Afficher le score (nombre d'étapes explorées) 
+          // Afficher le score (nombre d'étapes explorées)
           shtml += '<p>Score : ' + score + ' étapes explorées.</p>'
+          // mention selon le score (le score récompense l'exploration) 
+          let mention = ''
+          if (score >= 9) { mention = '🏆 Explorateur légendaire ! Tu as fouillé le tombeau de fond en comble.' }
+          else if (score >= 7) { mention = 'Tu t\'en sors bien, mais quelques salles te sont restées inconnues.' }
+          else { mention = 'Tu as filé droit vers la sortie… beaucoup de trésors t\'ont échappé !' }
+          shtml += '<p><b>' + mention + '</b></p>'
           shtml += '<hr/>'
           shtml += '<center><img src="scene6_victoire.png"></center>'
           shtml += '</div>'
