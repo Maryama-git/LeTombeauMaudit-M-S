@@ -191,3 +191,15 @@ body {
   max-height: 40vh;                   /* l'image reste raisonnable */
   width: auto;
 }
+
+/* Tremblement de la scène pendant le chrono (les murs se rapprochent) */
+@keyframes secousse {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-5px, 3px); }
+  40%      { transform: translate(5px, -3px); }
+  60%      { transform: translate(-4px, -3px); }
+  80%      { transform: translate(4px, 3px); }
+}
+.secousse .ui-dialog {
+  animation: secousse 0.35s infinite;
+}

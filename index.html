@@ -396,12 +396,12 @@
           let secondes = 15
 
           let oBouton = {
-            // Le soleil : bonne réponse : on arrête le chrono et le sablier
-            'Le soleil': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
+            // Le soleil : bonne réponse : on arrête le chrono, le sablier et le tremblement
+            'Le soleil': function () { clearTimeout(minuteur); clearInterval(sablier); $('body').removeClass('secousse'); $(this).on('dialogclose', Fscene6v).dialog('close').dialog('destroy').remove() },
             // Le serpent : mauvaise réponse
-            'Le serpent': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            'Le serpent': function () { clearTimeout(minuteur); clearInterval(sablier); $('body').removeClass('secousse'); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
             // L'œil : mauvaise réponse
-            'L\'œil': function () { clearTimeout(minuteur); clearInterval(sablier); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
+            'L\'œil': function () { clearTimeout(minuteur); clearInterval(sablier); $('body').removeClass('secousse'); $(this).on('dialogclose', Fscene6d).dialog('close').dialog('destroy').remove() },
           }
 
           let oOption = {
@@ -412,6 +412,10 @@
           }
 
           $(shtml).dialog(oOption)
+
+          // l'écran tremble pendant le chrono (les murs se rapprochent)
+          $('body').addClass('secousse')
+
 
           // sablier visuel qui décompte chaque seconde
           sablier = setInterval(function () { secondes = secondes - 1
