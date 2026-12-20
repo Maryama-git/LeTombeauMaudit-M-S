@@ -182,3 +182,12 @@ body {
   font-family: Georgia, serif;
   letter-spacing: 1px;
 }
+
+/* Sécurité : aucune scène ne doit scroller (dimension dialog) */
+.ui-dialog {
+  max-height: 95vh !important;        /* la boîte ne dépasse jamais l'écran */
+}
+.ui-dialog .ui-dialog-content img {
+  max-height: 40vh;                   /* l'image reste raisonnable */
+  width: auto;
+}
