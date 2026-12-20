@@ -19,6 +19,7 @@ body {
   border-radius: 10px !important;
   box-shadow: 0 0 25px rgba(0, 0, 0, 0.8), 0 0 10px rgba(200, 162, 74, 0.4) !important;
   padding: 0 !important;
+  max-height: 95vh !important;   /* la boîte ne dépasse jamais l'écran (pas de scroll) */
 }
 
 /* Barre de titre */
@@ -62,6 +63,7 @@ body {
   max-width: 100%;
   width: auto;
   height: 200px;          /* hauteur fixe : réserve l'espace -> plus de décalage vers le bas */
+  max-height: 40vh;       /* l'image reste raisonnable sur petit écran */
   border: 2px solid #c8a24a;
   border-radius: 6px;
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
@@ -157,15 +159,6 @@ body {
 #idBandeau { top: 14px; font-weight: bold; }
 #idObjets  { top: 56px; }
 #idScore   { top: 98px; }
-
-/* Sécurité : aucune scène ne doit scroller (dimension dialog) */
-.ui-dialog {
-  max-height: 95vh !important;        /* la boîte ne dépasse jamais l'écran */
-}
-.ui-dialog .ui-dialog-content img {
-  max-height: 40vh;                   /* l'image reste raisonnable */
-  width: auto;
-}
 
 /* Tremblement de la scène pendant le chrono (les murs se rapprochent) */
 @keyframes secousse {
