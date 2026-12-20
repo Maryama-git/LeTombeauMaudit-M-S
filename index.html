@@ -126,7 +126,7 @@
           shtml += '<hr/>'
           shtml += '<center><img src="logo.png"></center>'
           // Pour demander le nom du joueur 
-          shtml += '<p>Quel est ton nom, explorateur ? <input type="text" id="idNom" placeholder="Entre ton nom"></p>'
+          shtml += '<p style="margin-top:18px">Quel est ton nom, explorateur ?<br><input type="text" id="idNom" placeholder="Entre ton nom"></p>'
           shtml += '</div>'
 
           let oBouton = {
@@ -139,7 +139,7 @@
             $('#idBandeau').remove()
             $('body').append('<div id="idBandeau">🧭 Explorateur : ' + nomJoueur + '</div>')
             $(this).on('dialogclose', Fscene1).dialog('close').dialog('destroy').remove()},
-            'Fin': function () { $(this).dialog('close').dialog('destroy').remove() }
+            'Quitter': function () { $(this).dialog('close').dialog('destroy').remove() }
           }
 
 
